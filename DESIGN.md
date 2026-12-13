@@ -177,7 +177,9 @@ A warm, near-monochrome palette: off-white paper, near-black ink, and a single c
 
 A single centered column, 1080px max-width, with 28px side gutters at every size. Vertical rhythm is built from 40px section padding, 56px hero top padding, and 14–16px row padding inside lists; adjacent sections are separated by a 1px hairline.
 
-The About page is the one two-column layout: a 1.6fr / 1fr grid with a 56px gap, the sidebar (headshot, name, icon row, titles, awards) sticky at 90px from the top. Below 900px the grid collapses to one column and the sidebar becomes static at 360px max-width. Research cards sit in a two-column grid (24px gap) that also collapses at 900px; teaching cards use `repeat(auto-fit, minmax(280px, 1fr))` with an 18px gap. Essay entries with a photo use a flex split (text ≈55%, image ≈40%, 28px gap) that stacks at 640px.
+The About page uses a 1.6fr / 1fr grid with 32–56px between columns. The opening sentence names both Georgia Tech and the Ulu Lāhui Foundation. A compact portrait sits beside the name and primary appointments. The profile and awards scroll with the bio. At 900px and below, the profile follows the introduction, omits the two titles already in the opening, and leaves awards after the news.
+
+Research cards sit in a two-column grid (24px gap) that also collapses at 900px; teaching cards use `repeat(auto-fit, minmax(280px, 1fr))` with an 18px gap. Essay entries with a photo use a flex split (text ≈55%, image ≈40%, 28px gap) that stacks at 640px.
 
 The header is sticky with a translucent, blurred background. At 720px and below the horizontal nav is replaced by a hamburger toggle that opens a full-width dropdown; news rows drop their date column and stack.
 

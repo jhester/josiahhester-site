@@ -186,30 +186,33 @@ h3.sub-title {
 /* ---------- About page hero / sidebar layout ---------- */
 .about-grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  gap: 56px;
-  padding: 48px 0 8px;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-rows: auto min-content minmax(0, 1fr);
+  grid-template-areas:
+    "intro profile"
+    "bio   roles"
+    "bio   awards";
+  column-gap: clamp(32px, 4vw, 56px);
+  padding-block: 48px 8px;
   align-items: start;
 }
 
-.about-main h1 {
+.about-intro h1 {
   font-size: 2.6rem;
   font-weight: 300;
   margin: 0 0 6px;
   letter-spacing: -0.01em;
 }
 
-.about-titles p {
-  margin: 2px 0;
-  color: var(--text-muted);
-  font-size: 0.98rem;
-}
-
-.about-titles p a { color: var(--text-muted); }
-.about-titles p a:hover { color: var(--accent); }
-
-.about-bio { margin-top: 20px; }
+.about-intro p,
 .about-bio p { margin: 0 0 16px; }
+
+.about-lede {
+  font-size: 1.3rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.about-lede a { font-weight: 600; }
 
 .link-row {
   margin-top: 18px;
@@ -267,30 +270,60 @@ h3.sub-title {
 }
 .icon-btn.emph:hover { opacity: 0.88; color: var(--accent-contrast) !important; }
 
-/* Sidebar */
-.about-side {
-  position: sticky;
-  top: 90px;
+/* The profile and awards scroll with the bio. */
+.about-intro { grid-area: intro; }
+.about-main { grid-area: bio; }
+.about-titles { grid-area: roles; }
+.side-block { grid-area: awards; margin-top: 28px; }
+
+.about-profile {
+  grid-area: profile;
+  display: grid;
+  grid-template-columns: 35% minmax(0, 1fr);
+  grid-template-areas:
+    "photo name"
+    "photo primary"
+    "links links";
+  column-gap: 18px;
 }
 
-.about-side img.headshot {
+.headshot {
+  grid-area: photo;
+  align-self: center;
   width: 100%;
+  height: auto;
   border-radius: var(--radius);
   display: block;
-  margin-bottom: 16px;
 }
 
 .side-name {
-  font-size: 1.8rem;
+  grid-area: name;
+  align-self: end;
+  font-size: clamp(1.45rem, 2.4vw, 1.8rem);
   font-weight: 600;
+  line-height: 1.2;
   letter-spacing: -0.01em;
-  margin: 0 0 14px;
+  margin: 0 0 12px;
 }
 
-.about-side .icon-row { margin-top: 0; margin-bottom: 24px; }
+.primary-roles { grid-area: primary; }
+.primary-roles,
+.about-titles {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
 
-.side-block { margin-bottom: 28px; }
-.side-block h3 {
+.primary-roles p, .about-titles p { margin: 0; }
+.primary-roles p + p, .about-titles p + p { margin-top: 12px; }
+.primary-roles b, .about-titles b { color: var(--text); font-weight: 600; }
+.primary-roles b { display: block; }
+.about-titles a { color: inherit; }
+.about-titles a:hover, .about-titles a:focus-visible { color: var(--accent); }
+
+.about-profile .icon-row { grid-area: links; margin-block: 20px; }
+
+.side-block h2 {
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -553,7 +586,7 @@ h3.sub-title {
 .featured--about .featured-head h2 { margin-bottom: 0; }
 .featured--about .featured-text p:first-child { margin-top: 0; }
 @media (min-width: 721px) {
-  .featured--about .nb, .featured--about .featured-kicker { white-space: nowrap; }
+  .featured--about .nb { white-space: nowrap; }
 }
 @media (max-width: 720px) {
   .featured { grid-template-columns: 1fr; padding: 20px; gap: 18px; }
@@ -630,10 +663,39 @@ h3.sub-title {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .about-grid { grid-template-columns: 1fr; }
-  .about-side { position: static; max-width: 360px; }
+  .about-grid { display: block; padding-block-start: 24px; }
+  .about-profile {
+    grid-template-columns: 76px minmax(0, 1fr);
+    grid-template-areas:
+      "photo name"
+      "photo links";
+    column-gap: 16px;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .side-name { margin: 0; }
+  .about-titles {
+    margin: 18px 0 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  /* Both appointments are already linked in the opening sentence. */
+  .primary-roles { display: none; }
+  .about-profile .icon-row {
+    margin-block: 12px 0;
+    align-self: start;
+    gap: 8px;
+  }
+  .about-lede { font-size: 1.15rem; }
   .card-grid { grid-template-columns: 1fr; }
   .teach-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 385px) {
+  .about-profile { grid-template-columns: 64px minmax(0, 1fr); column-gap: 12px; }
+  .about-profile .icon-btn { width: 32px; height: 32px; }
+  .about-profile .icon-row { gap: 6px; }
 }
 
 @media (max-width: 720px) {
@@ -654,5 +716,5 @@ h3.sub-title {
   .site-nav.open { display: flex; }
   .news-item { grid-template-columns: 1fr; gap: 6px; }
   .teach-grid { grid-template-columns: 1fr; }
-  .about-main h1, .page-hero h1 { font-size: 2rem; }
+  .about-intro h1, .page-hero h1 { font-size: 2rem; }
 }
